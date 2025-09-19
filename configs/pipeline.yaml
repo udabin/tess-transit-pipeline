@@ -1,0 +1,41 @@
+# 주기 범위, window_length, sigma-clip 등 하이퍼파라미터
+## configs/pipeline.yaml
+
+
+# 전처리
+sigma_clip_sigma: 5.0
+flatten_window_length: 401     # 데이터 길이에 따라 자동 조정 가능
+flatten_polyorder: 2
+
+# BLS 탐색
+period_min_days: 0.5
+period_max_days: 30.0
+duration_fraction_min: 0.005   # 지속시간 ~ P * 이 값
+duration_fraction_max: 0.05
+bls_oversample: 7
+
+# 검증(Phase 2에서 확장)
+sde_threshold: 7.0
+
+# 저장 경로
+paths:
+  data_raw: "data/raw"
+  data_interim: "data/interim"
+  data_processed: "data/processed"
+  reports_figures: "reports/figures"
+  reports_candidates: "reports/candidates"
+
+
+verify:
+  sde_threshold: 7.0      # SDE 임계
+  secondary_sigma: 4.0    # 2차 식 탐지 임계 (표준편차 배수)
+  odd_even_min_rel_diff: 0.15   # 홀짝 깊이 상대차 임계 (예 : 15%)
+
+report:
+  author: "TESS Transit Pipeline"
+  include_centroid: false     # centroid 체크는 placeholder (이미지/데이터 없을 수 있음)
+
+network:
+  timeout_sec: 1200   # astroquery TIMEOUT 상향 (기본 600)
+  retries: 3          # 재시도 횟수
+  backoff_sec: 5      # 재시도간 대기 (지수 백오프 시작값)

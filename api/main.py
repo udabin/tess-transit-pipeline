@@ -1,0 +1,1 @@
+# FastAPI: /detect, /report/{tic}, /health

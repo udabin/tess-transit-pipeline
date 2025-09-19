@@ -1,0 +1,8 @@
+# TIC / 좌표 / 섹터 리스트
+## configs/targets.yaml
+
+targets:
+  - tic: 261136679
+    sectors: [1, 2]
+  - tic: 307210830
+    sectors: [14]

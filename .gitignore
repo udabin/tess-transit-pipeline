@@ -1,0 +1,45 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual env ---
+.venv/
+venv/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Env / Secrets ---
+.env
+.env.*
+*.secret
+*.key
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- Project outputs (do not version large artifacts) ---
+data/**
+reports/**
+
+# keep these placeholder files if you make them
+!data/.gitkeep
+!reports/.gitkeep
+
+# --- Logs / temp ---
+logs/
+*.log
+tmp/
+
+#
+README_exp
